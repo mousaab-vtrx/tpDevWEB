@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notre Équipe — Sehati Skincare</title>
+
+  <meta name="description" content="Rencontrez l'équipe passionnée derrière Sehati, nos expertes en skincare naturel et beauté authentique." />
+  <meta property="og:title" content="Notre Équipe — Sehati Skincare" />
+  <meta property="og:description" content="Les visages derrière votre beauté naturelle." />
+  <meta property="og:image" content="https://www.sehati.ma/assets/og-team.jpg" />
+  <meta property="og:url" content="https://www.sehati.ma/pages/team.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/shared.css" />
+  <style>
+    /* ── PAGE HEADER ── */
+    .page-header {
+      background: var(--navy);
+      padding: 5rem var(--section-px) 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::after {
+      content: 'Équipe';
+      position: absolute;
+      right: -2vw;
+      bottom: -1rem;
+      font-family: var(--font-display);
+      font-size: clamp(8rem, 18vw, 16rem);
+      font-weight: 300;
+      color: rgba(255,255,255,.04);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .page-header .eyebrow { color: var(--orange); }
+    .page-header h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300;
+      color: #fff;
+      margin-top: .5rem;
+      max-width: 600px;
+    }
+    .page-header p {
+      color: rgba(255,255,255,.55);
+      max-width: 520px;
+      margin-top: 1rem;
+      line-height: 1.7;
+    }
+
+    /* ── TEAM GRID ── */
+    .team-section {
+      padding: var(--section-py) var(--section-px);
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .team-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .team-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 32px rgba(13, 34, 64, 0.12);
+    }
+    
+    /* TEAM IMAGE */
+    .team-card__img-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 125%;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--blue-light) 0%, var(--blue-mid) 100%);
+    }
+    .team-card__img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    
+    /* TEAM INFO */
+    .team-card__content {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .team-card__name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--navy);
+      margin-bottom: .25rem;
+    }
+    .team-card__role {
+      font-size: .85rem;
+      color: var(--orange);
+      font-weight: 500;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .team-card__bio {
+      font-size: .9rem;
+      color: var(--grey);
+      line-height: 1.6;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .page-header {
+        padding: 3rem var(--section-px) 2rem;
+      }
+      .page-header h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+      }
+      .team-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-header {
+        padding: 2rem var(--section-px) 1.5rem;
+      }
+      .page-header h1 {
+        font-size: 1.75rem;
+      }
+      .team-section {
+        padding: 2rem var(--section-px);
+      }
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── VALUES SECTION ── */
+    .values {
+      background: var(--off-white);
+      padding: var(--section-py) var(--section-px);
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+    .value-card {
+      background: white;
+      padding: 2rem;
+      border: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: all var(--transition);
+    }
+    .value-card:hover {
+      box-shadow: 0 8px 24px rgba(13, 34, 64, 0.1);
+    }
+    .value-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--navy);
+    }
+    .value-card p {
+      color: var(--grey);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    @media (max-width: 640px) {
+      .values {
+        padding: 2rem var(--section-px);
+      }
+      .values-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="nav__container">
+      <a href="../index.html" class="nav__logo">Sehati</a>
+      <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="../index.html" class="nav__link">Accueil</a></li>
+        <li><a href="about.html" class="nav__link">À propos</a></li>
+        <li><a href="gallery.html" class="nav__link">Produits</a></li>
+        <li><a href="team.html" class="nav__link active">Équipe</a></li>
+        <li><a href="team.html" class="nav__link active">Équipe</a></li>
+        <li><a href="contact.html" class="nav__link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header">
+      <p class="eyebrow">Notre équipe</p>
+      <h1>Les visages derrière Sehati</h1>
+      <p>Découvrez nos expertes en skincare naturel, unies par la passion de révéler votre beauté authentique.</p>
+    </header>
+
+    <section class="team-section" aria-labelledby="team-title">
+      <div class="section__header">
+        <p class="eyebrow">Notre force collective</p>
+        <h2 id="team-title">Expertise & Passion</h2>
+        <p class="section__sub">Une équipe diversifiée de spécialistes en cosmétologie, chimie naturelle et bien-être holiste.</p>
+      </div>
+
+      <div class="team-grid">
+        
+        <article class="team-card" data-animate>
+          <div class="team-card__img-wrap">
+            <img src="../images/team/member-1.jpeg" alt="Mousaab El Harnali - Fondatrice et Directrice Générale" class="team-card__img" loading="lazy">
+          </div>
+          <div class="team-card__content">
+            <h3 class="team-card__name">Mousaab El Harnali</h3>
+            <p class="team-card__role">Fondatrice & Directrice Générale</p>
+            <p class="team-card__bio">Visionnaire passionnée par la beauté naturelle marocaine, elle guide Sehati avec expertise et authenticité depuis sa création.</p>
+          </div>
+        </article>
+
+        <article class="team-card" data-animate>
+          <div class="team-card__img-wrap">
+            <img src="../images/team/member-2.jpg" alt="Karim Ben Salah - Spécialiste en Ingrédients Botaniques" class="team-card__img" loading="lazy">
+          </div>
+          <div class="team-card__content">
+            <h3 class="team-card__name">Karim Ben Salah</h3>
+            <p class="team-card__role">Spécialiste Botanique</p>
+            <p class="team-card__bio">Expert en plantes marocaines et leurs propriétés curatives millénaires, passionné par l'innovation botanique.</p>
+          </div>
+        </article>
+
+        <article class="team-card" data-animate>
+          <div class="team-card__img-wrap">
+            <img src="../images/team/member-3.jpg" alt="Yasmine - Responsable Qualité & Certifications" class="team-card__img" loading="lazy">
+          </div>
+          <div class="team-card__content">
+            <h3 class="team-card__name">Yasmine</h3>
+            <p class="team-card__role">Responsable Qualité</p>
+            <p class="team-card__bio">Garantit les standards internationaux de qualité et de durabilité.</p>
+          </div>
+        </article>
+
+        <article class="team-card" data-animate>
+          <div class="team-card__img-wrap">
+            <img src="../images/team/member-4.jpg" alt="Ahmed Bennani - Directeur Marketing & Communauté" class="team-card__img" loading="lazy">
+          </div>
+          <div class="team-card__content">
+            <h3 class="team-card__name">Ahmed Bennani</h3>
+            <p class="team-card__role">Directeur Marketing</p>
+            <p class="team-card__bio">Construit et nourrit notre communauté de clientes passionnées à travers des stratégies innovantes et authentiques.</p>
+          </div>
+        </article>
+
+        <article class="team-card" data-animate>
+          <div class="team-card__img-wrap">
+            <img src="../images/team/member-5.jpg" alt="Leila - Coordinatrice Opérations" class="team-card__img" loading="lazy">
+          </div>
+          <div class="team-card__content">
+            <h3 class="team-card__name">Leila</h3>
+            <p class="team-card__role">Coordinatrice Opérations</p>
+            <p class="team-card__bio">Optimise nos processus de production et de livraison pour l'excellence.</p>
+          </div>
+        </article>
+
+        <article class="team-card" data-animate>
+          <div class="team-card__img-wrap">
+            <img src="../images/team/member-6.jpg" alt="Hana - Consultante Beauté & Bien-être" class="team-card__img" loading="lazy">
+          </div>
+          <div class="team-card__content">
+            <h3 class="team-card__name">Hana</h3>
+            <p class="team-card__role">Consultante Beauté</p>
+            <p class="team-card__bio">Personnalise votre routine skincare avec expertise et bienveillance.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="values" aria-labelledby="values-title">
+      <div class="section__header">
+        <h2 id="values-title">Nos valeurs</h2>
+      </div>
+      <div class="values-grid">
+        <article class="value-card">
+          <h3>Authenticité</h3>
+          <p>Chaque produit raconte l'histoire des ingrédients marocains authentiques et du savoir-faire artisanal.</p>
+        </article>
+        <article class="value-card">
+          <h3>Science</h3>
+          <p>Innovation cosmétique appuyée par des tests rigoureux et des certifications internationales.</p>
+        </article>
+        <article class="value-card">
+          <h3>Durabilité</h3>
+          <p>Engagement envers l'environnement, les communautés locales et les générations futures.</p>
+        </article>
+        <article class="value-card">
+          <h3>Transparence</h3>
+          <p>Ingrédients déclarés, process éthique, et relation authentique avec nos clientes.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__col">
+        <h4>Sehati</h4>
+        <p>Soins naturels pour un éclat authentique.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="gallery.html">Produits</a></li>
+          <li><a href="gallery.html">Produits</a></li>
+          <li><a href="team.html">Équipe</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">Politique de confidentialité</a></li>
+          <li><a href="#">Conditions d'utilisation</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <p>📍 Casablanca, Maroc</p>
+        <p>📧 <a href="mailto:hello@sehati.ma">hello@sehati.ma</a></p>
+        <p>📱 <a href="tel:+212600000000">+212 6 00 00 00 00</a></p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2025 Sehati. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script src="../js/shared.js"></script>
+</body>
+</html>

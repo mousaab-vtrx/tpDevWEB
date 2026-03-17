@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>À propos — Sehati Skincare</title>
+
+  <meta name="description" content="Découvrez l'histoire de Sehati, notre équipe de passionnées et notre philosophie de soins naturels authentiques." />
+  <meta property="og:title" content="À propos — Sehati Skincare" />
+  <meta property="og:description" content="L'équipe derrière vos soins naturels préférés." />
+  <meta property="og:image" content="https://www.sehati.ma/assets/og-about.jpg" />
+  <meta property="og:url" content="https://www.sehati.ma/about.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/shared.css" />
+  <style>
+    /* ── PAGE HEADER ── */
+    .page-header {
+      background: var(--navy);
+      padding: 5rem var(--section-px) 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::after {
+      content: 'Sehati';
+      position: absolute;
+      right: -2vw;
+      bottom: -1rem;
+      font-family: var(--font-display);
+      font-size: clamp(8rem, 18vw, 16rem);
+      font-weight: 300;
+      color: rgba(255,255,255,.04);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .page-header .eyebrow { color: var(--orange); }
+    .page-header h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300;
+      color: #fff;
+      margin-top: .5rem;
+      max-width: 600px;
+    }
+    .page-header p {
+      color: rgba(255,255,255,.55);
+      max-width: 520px;
+      margin-top: 1rem;
+      line-height: 1.7;
+    }
+
+    /* ── STORY ── */
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 520px;
+    }
+    .story__img-wrap {
+      position: relative;
+    }
+    /* PLACEHOLDER : Photo de l'atelier / fondatrice en action */
+    .story__ph {
+      height: 100%;
+      min-height: 400px;
+      background: linear-gradient(160deg, var(--blue-light), var(--blue-mid));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: var(--navy);
+    }
+    .story__ph .ph-icon { font-size: 2.5rem; opacity: .35; }
+    .story__ph p { font-size: .78rem; opacity: .55; text-align: center; max-width: 200px; line-height: 1.5; }
+
+    .story__content {
+      padding: 5rem var(--section-px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .story__content h2 { margin: .5rem 0 1.5rem; }
+    .story__content p { color: var(--grey); margin-bottom: 1.25rem; line-height: 1.75; }
+    .story__content blockquote {
+      border-left: 3px solid var(--orange);
+      padding-left: 1.5rem;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--navy);
+      margin: 2rem 0;
+      line-height: 1.6;
+    }
+
+    /* ── VALUES ── */
+    .values { background: var(--off-white); padding: var(--section-py) var(--section-px); }
+    .values__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    .value-item {
+      padding: 2rem 1.5rem;
+      background: var(--white);
+      border-top: 3px solid var(--blue-mid);
+      transition: border-color .3s;
+    }
+    .value-item:hover { border-color: var(--orange); }
+    .value-item__icon { font-size: 1.75rem; margin-bottom: 1rem; }
+    .value-item__title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--navy);
+      margin-bottom: .5rem;
+    }
+    .value-item__text { font-size: .85rem; color: var(--grey); line-height: 1.65; }
+
+    /* ── TEAM ── */
+    .team { padding: var(--section-py) var(--section-px); }
+    .team__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      margin-top: 4rem;
+    }
+
+    /* figure / figcaption structure */
+    .team-card {
+      display: flex;
+      flex-direction: column;
+    }
+    .team-card figure {
+      position: relative;
+      overflow: hidden;
+    }
+    .team-card figure::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13,34,64,.55) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity .35s;
+    }
+    .team-card:hover figure::after { opacity: 1; }
+
+    /* PLACEHOLDER for team member photos */
+    .team-card__ph {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(145deg, var(--blue-light), var(--blue-mid));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+      color: var(--navy);
+      font-family: var(--font-body);
+    }
+    .team-card__ph .ph-icon { font-size: 2.5rem; opacity: .3; }
+    .team-card__ph p { font-size: .72rem; opacity: .5; text-align: center; max-width: 160px; line-height: 1.4; }
+
+    .team-card figcaption {
+      padding: 1.25rem 0 1.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .team-card__role {
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: .35rem;
+    }
+    .team-card__name {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--navy);
+      margin-bottom: .5rem;
+    }
+    .team-card__bio { font-size: .83rem; color: var(--grey); line-height: 1.65; }
+    .team-card__social { display: flex; gap: .75rem; margin-top: 1rem; }
+    .team-card__social a {
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      text-decoration: none;
+      transition: color .25s;
+    }
+    .team-card__social a:hover { color: var(--orange); }
+
+    /* ── TIMELINE ── */
+    .timeline { background: var(--navy); padding: var(--section-py) var(--section-px); }
+    .timeline h2 { color: #fff; }
+    .timeline__list {
+      margin-top: 3.5rem;
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline__list::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: .5rem;
+      bottom: .5rem;
+      width: 1px;
+      background: rgba(255,255,255,.12);
+    }
+    .timeline__item {
+      position: relative;
+      padding-left: 2.5rem;
+      margin-bottom: 3rem;
+      animation: fadeUp .6s ease both;
+    }
+    .timeline__item::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: .45rem;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      transform: translateX(-3.5px);
+    }
+    .timeline__year {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: .5rem;
+    }
+    .timeline__title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: .4rem;
+    }
+    .timeline__text { font-size: .88rem; color: rgba(255,255,255,.5); line-height: 1.7; max-width: 500px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .story { grid-template-columns: 1fr; }
+      .values__grid { grid-template-columns: 1fr 1fr; }
+      .team__grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .values__grid { grid-template-columns: 1fr; }
+      .team__grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Sehati<span>.</span></a>
+      <button class="nav__burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="index.html" class="nav__link">Accueil</a></li>
+        <li><a href="about.html" class="nav__link active">À propos</a></li>
+        <li><a href="gallery.html" class="nav__link">Produits</a></li>
+        <li><a href="team.html" class="nav__link">Équipe</a></li>
+        <li><a href="team.html" class="nav__link">Équipe</a></li>
+        <li><a href="contact.html" class="nav__link">Contact</a></li>
+      </ul>
+      <a href="contact.html" class="btn btn--sm">Prendre RDV</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <header class="page-header" aria-label="En-tête de page">
+      <p class="eyebrow">Notre histoire</p>
+      <h1>La passion du soin naturel, <em>depuis 2019</em></h1>
+      <p>Née à Casablanca, Sehati est le fruit d'une conviction : la nature offre tout ce dont votre peau a besoin.</p>
+    </header>
+
+    <section class="story" aria-labelledby="story-title">
+      <div class="story__img-wrap">
+
+        <div class="story__ph" role="img" aria-label="Fondatrice Sehati dans l'atelier">
+          <div class="ph-icon">🧪</div>
+          <p>Photo fondatrice<br>Atelier de formulation<br>700 × 600 px</p>
+        </div>
+      </div>
+      <div class="story__content">
+        <span class="eyebrow">Notre genèse</span>
+        <h2 id="story-title">Une idée, une formule, une marque</h2>
+        <p>Tout a commencé dans une petite cuisine de Casablanca, où notre fondatrice Yasmine cherchait une solution naturelle pour sa peau sensible. Frustrée par les formules chimiques disponibles sur le marché, elle a commencé à expérimenter avec des huiles végétales marocaines.</p>
+        <blockquote>
+          "Je voulais des produits que je pouvais lire sans dictionnaire — des ingrédients que ma grand-mère aurait reconnus."
+          <cite style="display:block; font-size:.75rem; font-style:normal; margin-top:.5rem; color:var(--grey);">— Yasmine El Fassi, Fondatrice</cite>
+        </blockquote>
+        <p>Aujourd'hui, Sehati compte une équipe de cinq expertes passionnées et une gamme de plus de trente formules certifiées, toutes élaborées au Maroc.</p>
+      </div>
+    </section>
+
+    <section class="values section" aria-labelledby="values-title">
+      <div class="section__header">
+        <span class="eyebrow">Ce en quoi nous croyons</span>
+        <h2 id="values-title">Nos valeurs fondatrices</h2>
+      </div>
+      <div class="values__grid">
+        <article class="value-item">
+          <div class="value-item__icon">🌿</div>
+          <h3 class="value-item__title">Naturalité</h3>
+          <p class="value-item__text">Des ingrédients d'origine naturelle, sourcés localement autant que possible, sans compromis sur l'efficacité.</p>
+        </article>
+        <article class="value-item">
+          <div class="value-item__icon">🔬</div>
+          <h3 class="value-item__title">Science</h3>
+          <p class="value-item__text">Chaque formule est développée avec rigueur scientifique et testée dermatologiquement avant commercialisation.</p>
+        </article>
+        <article class="value-item">
+          <div class="value-item__icon">♻️</div>
+          <h3 class="value-item__title">Durabilité</h3>
+          <p class="value-item__text">Emballages recyclables, formules biodégradables et filière d'approvisionnement éthique et traçable.</p>
+        </article>
+        <article class="value-item">
+          <div class="value-item__icon">🤝</div>
+          <h3 class="value-item__title">Inclusion</h3>
+          <p class="value-item__text">Des soins pensés pour toutes les carnations, tous les types de peau, sans exception ni hiérarchie.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="team section" aria-labelledby="team-title">
+      <div class="section__header">
+        <span class="eyebrow">Les visages de Sehati</span>
+        <h2 id="team-title">Notre équipe</h2>
+        <p class="section__sub">Des expertes unies par une même passion : révéler la beauté naturelle de chaque peau.</p>
+      </div>
+
+      <div class="team__grid">
+
+        <article class="team-card">
+          <figure>
+            
+            <div class="team-card__ph" role="img" aria-label="Photo Yasmine El Fassi">
+              <div class="ph-icon">👩</div>
+              <p>Portrait Yasmine<br>Fondatrice<br>500 × 660 px</p>
+            </div>
+            <figcaption>
+              <p class="team-card__role">Fondatrice &amp; Formulatrice</p>
+              <h3 class="team-card__name">Yasmine El Fassi</h3>
+              <p class="team-card__bio">Chimiste de formation, Yasmine a consacré dix ans à la cosmétique naturelle. Elle supervise toutes les formulations et l'éthique de la marque.</p>
+              <div class="team-card__social">
+                <a href="#">LinkedIn</a>
+                <a href="#">Instagram</a>
+              </div>
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="team-card">
+          <figure>
+            
+            <div class="team-card__ph" role="img" aria-label="Photo Sara Benali">
+              <div class="ph-icon">👩</div>
+              <p>Portrait Sara<br>Dermatologue conseil<br>500 × 660 px</p>
+            </div>
+            <figcaption>
+              <p class="team-card__role">Dermatologue Conseil</p>
+              <h3 class="team-card__name">Sara Benali</h3>
+              <p class="team-card__bio">Dermatologue praticienne, Sara valide chaque formule sur le plan clinique et accompagne nos clientes lors des consultations skin-diagnostic.</p>
+              <div class="team-card__social">
+                <a href="#">LinkedIn</a>
+              </div>
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="team-card">
+          <figure>
+            
+            <div class="team-card__ph" role="img" aria-label="Photo Hind Chraibi">
+              <div class="ph-icon">👩</div>
+              <p>Portrait Hind<br>Directrice créative<br>500 × 660 px</p>
+            </div>
+            <figcaption>
+              <p class="team-card__role">Directrice Créative</p>
+              <h3 class="team-card__name">Hind Chraibi</h3>
+              <p class="team-card__bio">Designer et passionnée de botanique, Hind imagine l'identité visuelle de Sehati et conçoit les packagings en harmonie avec nos valeurs durables.</p>
+              <div class="team-card__social">
+                <a href="#">Instagram</a>
+                <a href="#">Behance</a>
+              </div>
+            </figcaption>
+          </figure>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="timeline section" aria-labelledby="timeline-title">
+      <div class="section__header">
+        <span class="eyebrow">Notre parcours</span>
+        <h2 id="timeline-title" style="color:#fff;">Jalons &amp; milestones</h2>
+      </div>
+      <ol class="timeline__list">
+        <li class="timeline__item">
+          <div class="timeline__year">2019</div>
+          <h3 class="timeline__title">Fondation de Sehati</h3>
+          <p class="timeline__text">Yasmine crée les trois premières formules dans son atelier personnel à Casablanca.</p>
+        </li>
+        <li class="timeline__item">
+          <div class="timeline__year">2020</div>
+          <h3 class="timeline__title">Première certification bio</h3>
+          <p class="timeline__text">Obtention de la certification Ecocert pour la gamme Hydratation Profonde.</p>
+        </li>
+        <li class="timeline__item">
+          <div class="timeline__year">2022</div>
+          <h3 class="timeline__title">500 clientes fidèles</h3>
+          <p class="timeline__text">La marque dépasse les 500 clientes abonnées et lance la gamme anti-âge.</p>
+        </li>
+        <li class="timeline__item">
+          <div class="timeline__year">2024</div>
+          <h3 class="timeline__title">Lancement boutique en ligne</h3>
+          <p class="timeline__text">Sehati ouvre sa boutique e-commerce et expédie dans toute l'Afrique du Nord.</p>
+        </li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a href="index.html" class="nav__logo">Sehati<span>.</span></a>
+        <p>Soins naturels pour un éclat authentique. Formulés au Maroc avec amour et science.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Plan du site">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="gallery.html">Produits</a></li>
+          <li><a href="gallery.html">Produits</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__nav" aria-label="Services">
+        <h4>Soins</h4>
+        <ul>
+          <li><a href="gallery.html#hydratation">Hydratation</a></li>
+          <li><a href="gallery.html#eclat">Éclat</a></li>
+          <li><a href="gallery.html#antiage">Anti-Âge</a></li>
+          <li><a href="gallery.html#sensibles">Peaux Sensibles</a></li>
+        </ul>
+      </nav>
+      <div class="footer__contact">
+        <h4>Contact</h4>
+        <p>📍 123 Boulevard Anfa, Casablanca</p>
+        <p>📞 +212 6 00 00 00 00</p>
+        <p>✉️ contact@sehati.ma</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2025 Sehati. Tous droits réservés. — <a href="#">Mentions légales</a> · <a href="#">Politique de confidentialité</a> · <a href="#">CGV</a></p>
+    </div>
+  </footer>
+
+  <script src="../js/shared.js"></script>
+</body>
+</html>

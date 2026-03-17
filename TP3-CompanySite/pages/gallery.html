@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galerie — Sehati Skincare</title>
+
+  <meta name="description" content="Découvrez en images l'univers Sehati : nos produits, notre atelier, nos ingrédients naturels et les résultats de nos clientes." />
+  <meta property="og:title" content="Galerie — Sehati Skincare" />
+  <meta property="og:description" content="L'univers visuel de Sehati — beauté naturelle en images." />
+  <meta property="og:image" content="https://www.sehati.ma/assets/og-gallery.jpg" />
+  <meta property="og:url" content="https://www.sehati.ma/gallery.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/shared.css" />
+  <style>
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      background: var(--navy);
+      padding: 5rem var(--section-px) 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::after {
+      content: 'Galerie';
+      position: absolute;
+      right: -1vw;
+      bottom: -1.5rem;
+      font-family: var(--font-display);
+      font-size: clamp(7rem, 16vw, 14rem);
+      font-weight: 300;
+      color: rgba(255,255,255,.04);
+      pointer-events: none;
+    }
+    .page-header .eyebrow { color: var(--orange); }
+    .page-header h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300;
+      color: #fff;
+      margin-top: .5rem;
+    }
+    .page-header p { color: rgba(255,255,255,.55); max-width: 520px; margin-top: 1rem; }
+
+    /* ── FILTER TABS ── */
+    .filter-bar {
+      padding: 2.5rem var(--section-px) 0;
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      font-family: var(--font-body);
+      font-size: .75rem;
+      font-weight: 500;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: .55rem 1.25rem;
+      border: 1.5px solid var(--rule);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all .25s;
+      color: var(--grey);
+      background: transparent;
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+    .filter-btn.active { background: var(--orange); border-color: var(--orange); }
+
+    /* ── MASONRY / GRID GALLERY ── */
+    .gallery {
+      padding: 2.5rem var(--section-px) var(--section-py);
+      columns: 3;
+      column-gap: 1.25rem;
+    }
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 1.25rem;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .gallery-item:hover .gallery-item__overlay { opacity: 1; }
+    .gallery-item:hover .gallery-item__img { transform: scale(1.04); }
+
+    /* Actual <picture> / <img> element — replaced by placeholders below */
+    .gallery-item__img {
+      width: 100%;
+      display: block;
+      transition: transform .55s cubic-bezier(.16,1,.3,1);
+    }
+
+    /* PLACEHOLDER structure to simulate picture element layout */
+    .gallery-item__ph {
+      width: 100%;
+      background: linear-gradient(145deg, var(--blue-light), var(--blue-mid));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      padding: 1.5rem 1rem;
+      color: var(--navy);
+      font-family: var(--font-body);
+      transition: transform .55s cubic-bezier(.16,1,.3,1);
+    }
+    .gallery-item__ph .ph-icon { font-size: 1.8rem; opacity: .35; }
+    .gallery-item__ph .ph-label {
+      font-size: .7rem;
+      opacity: .5;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .gallery-item__ph .ph-size {
+      font-size: .62rem;
+      opacity: .4;
+      letter-spacing: .08em;
+    }
+
+    /* Height variants for masonry feel */
+    .gallery-item--tall .gallery-item__ph    { padding-top: 4rem; padding-bottom: 4rem; }
+    .gallery-item--medium .gallery-item__ph  { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+    .gallery-item--short .gallery-item__ph   { padding-top: 1rem; padding-bottom: 1rem; }
+
+    .gallery-item__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13,34,64,.75) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity .35s;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+    }
+    .gallery-item__overlay-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: #fff;
+      font-weight: 300;
+    }
+    .gallery-item__overlay-tag {
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-top: .25rem;
+    }
+
+    /* ── LIGHTBOX (CSS only, basic) ── */
+    .gallery-item__link:focus {
+      outline: 2px solid var(--orange);
+      outline-offset: 2px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .gallery { columns: 2; }
+      .picture-demo { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .gallery { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Sehati<span>.</span></a>
+      <button class="nav__burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="index.html" class="nav__link">Accueil</a></li>
+        <li><a href="about.html" class="nav__link">À propos</a></li>
+        <li><a href="gallery.html" class="nav__link">Produits</a></li>
+        <li><a href="gallery.html" class="nav__link active">Produits</a></li>        <li><a href="team.html" class="nav__link">Équipe</a></li>        <li><a href="contact.html" class="nav__link">Contact</a></li>
+      </ul>
+      <a href="contact.html" class="btn btn--sm">Prendre RDV</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <header class="page-header">
+      <p class="eyebrow">Product Gallery</p>
+      <h1>Skincare & Beauty <em>Collection</em></h1>
+      <p>Our range of professional skincare products and natural ingredients for complete beauty care.</p>
+    </header>
+
+    <div class="filter-bar" role="navigation" aria-label="Filtres galerie">
+      <button class="filter-btn active" data-filter="all">Tout voir</button>
+      <button class="filter-btn" data-filter="produits">Produits</button>
+      <button class="filter-btn" data-filter="ingredients">Ingrédients</button>
+    </div>
+
+    <section class="gallery" aria-label="Galerie photos Sehati">
+
+      <article class="gallery-item gallery-item--tall" data-category="produits">
+        <img src="../images/products/luxury_serum.jpg" alt="Skincare product - Beauty care" class="gallery-item__img" loading="lazy" decoding="async" />
+        <div class="gallery-item__overlay">
+          <p class="gallery-item__overlay-title">product_1</p>
+          <p class="gallery-item__overlay-tag">Produits</p>
+        </div>
+      </article>
+
+      <article class="gallery-item gallery-item--medium" data-category="ingredients">
+        <img src="../images/ingredients/rose_petals.jpg" alt="Natural botanical ingredient" class="gallery-item__img" loading="lazy" decoding="async" />
+        <div class="gallery-item__overlay">
+          <p class="gallery-item__overlay-title">ingredient_1</p>
+          <p class="gallery-item__overlay-tag">Ingrédients</p>
+        </div>
+      </article>
+
+      <article class="gallery-item gallery-item--short" data-category="produits">
+        <img src="../images/products/natural_beauty.jpg" alt="Beauty care skincare" class="gallery-item__img" loading="lazy" decoding="async" />
+        <div class="gallery-item__overlay">
+          <p class="gallery-item__overlay-title">product_2</p>
+          <p class="gallery-item__overlay-tag">Produits</p>
+        </div>
+      </article>
+
+      <article class="gallery-item gallery-item--medium" data-category="produits">
+        <img src="../images/products/skincare_routine.jpg" alt="Complete skincare routine" class="gallery-item__img" loading="lazy" decoding="async" />
+        <div class="gallery-item__overlay">
+          <p class="gallery-item__overlay-title">product_3</p>
+          <p class="gallery-item__overlay-tag">Produits</p>
+        </div>
+      </article>
+
+      <article class="gallery-item gallery-item--tall" data-category="ingredients">
+        <img src="../images/ingredients/essential_oils.jpg" alt="Botanical extract - Natural ingredient" class="gallery-item__img" loading="lazy" decoding="async" />
+        <div class="gallery-item__overlay">
+          <p class="gallery-item__overlay-title">ingredient_2</p>
+          <p class="gallery-item__overlay-tag">Ingrédients</p>
+        </div>
+      </article>
+
+      <article class="gallery-item gallery-item--short" data-category="produits">
+        <img src="../images/products/face_cream_bottle.jpg" alt="Facial treatment product" class="gallery-item__img" loading="lazy" decoding="async" />
+        <div class="gallery-item__overlay">
+          <p class="gallery-item__overlay-title">product_4</p>
+          <p class="gallery-item__overlay-tag">Produits</p>
+        </div>
+      </article>
+
+      <article class="gallery-item gallery-item--medium" data-category="produits">
+        <img src="../images/products/anti_aging_cream.jpg" alt="Anti-aging skincare cream" class="gallery-item__img" loading="lazy" decoding="async" />
+        <div class="gallery-item__overlay">
+          <p class="gallery-item__overlay-title">product_5</p>
+          <p class="gallery-item__overlay-tag">Produits</p>
+        </div>
+      </article>
+
+      <article class="gallery-item gallery-item--medium" data-category="produits">
+        <img src="../images/products/antiage_1.jpg" alt="Treatment serum for mature skin" class="gallery-item__img" loading="lazy" decoding="async" />
+        <div class="gallery-item__overlay">
+          <p class="gallery-item__overlay-title">product_6</p>
+          <p class="gallery-item__overlay-tag">Produits</p>
+        </div>
+      </article>
+
+      <article class="gallery-item gallery-item--tall" data-category="produits">
+        <img src="../images/products/eclat_1.jpg" alt="Radiance enhancing skincare" class="gallery-item__img" loading="lazy" decoding="async" />
+        <div class="gallery-item__overlay">
+          <p class="gallery-item__overlay-title">product_7</p>
+          <p class="gallery-item__overlay-tag">Produits</p>
+        </div>
+      </article>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a href="index.html" class="nav__logo">Sehati<span>.</span></a>
+        <p>Soins naturels pour un éclat authentique. Formulés au Maroc avec amour et science.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Plan du site">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="gallery.html">Produits</a></li>
+          <li><a href="gallery.html">Produits</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__nav" aria-label="Services">
+        <h4>Soins</h4>
+        <ul>
+          <li><a href="gallery.html#hydratation">Hydratation</a></li>
+          <li><a href="gallery.html#eclat">Éclat</a></li>
+          <li><a href="gallery.html#antiage">Anti-Âge</a></li>
+          <li><a href="gallery.html#sensibles">Peaux Sensibles</a></li>
+        </ul>
+      </nav>
+      <div class="footer__contact">
+        <h4>Contact</h4>
+        <p>📍 123 Boulevard Anfa, Casablanca</p>
+        <p>📞 +212 6 00 00 00 00</p>
+        <p>✉️ contact@sehati.ma</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2025 Sehati. Tous droits réservés. — <a href="#">Mentions légales</a> · <a href="#">Politique de confidentialité</a> · <a href="#">CGV</a></p>
+    </div>
+  </footer>
+
+  <script src="../js/shared.js"></script>
+  <script>
+    // Filter gallery
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('.gallery-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        items.forEach(item => {
+          const match = filter === 'all' || item.dataset.category === filter;
+          item.style.display = match ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

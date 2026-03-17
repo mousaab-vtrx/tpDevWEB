@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulaire d'inscription complet avec validation HTML5">
+    <meta name="author" content="Mousaab">
+    <title>Inscription - Formulaire Complet</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="breadcrumb">
+                    <a href="../../index.html" class="back-btn">← Portfolio Hub</a>
+                </div>
+                <div class="logo">
+                    <h1>Inscription</h1>
+                    <p class="subtitle">Formulaire d'inscription</p>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="form-container">
+            <div class="form-wrapper">
+                <h2>Créer votre compte</h2>
+                <p class="form-description">
+                    Veuillez compléter le formulaire ci-dessous pour créer votre compte. 
+                    Tous les champs marqués avec <span class="required-asterisk">*</span> sont obligatoires.
+                </p>
+
+                <form id="registrationForm" method="post" action="#" novalidate>
+                    
+                    <fieldset>
+                        <legend><span class="material-icons">person</span>Informations Personnelles</legend>
+
+                        <div class="form-group">
+                            <label for="firstName"><span class="material-icons">person</span>Prénom <span class="required-asterisk">*</span></label>
+                            <input 
+                                type="text" 
+                                id="firstName" 
+                                name="firstName" 
+                                required
+                                minlength="2"
+                                maxlength="50"
+                                placeholder="mousaab"
+                                autocomplete="given-name"
+                            >
+                            <span class="form-error" id="firstNameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastName"><span class="material-icons">business</span>Nom <span class="required-asterisk">*</span></label>
+                            <input 
+                                type="text" 
+                                id="lastName" 
+                                name="lastName" 
+                                required
+                                minlength="2"
+                                maxlength="50"
+                                placeholder="El harmali"
+                                autocomplete="family-name"
+                            >
+                            <span class="form-error" id="lastNameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email"><span class="material-icons">email</span>Adresse email <span class="required-asterisk">*</span></label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                required
+                                placeholder="ex@example.com"
+                                autocomplete="email"
+                            >
+                            <span class="form-error" id="emailError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone"><span class="material-icons">phone</span>Téléphone <span class="required-asterisk">*</span></label>
+                            <input 
+                                type="tel" 
+                                id="phone" 
+                                name="phone" 
+                                required
+                                pattern="^(?:(?:\+|00)33|0)[1-9](?:[0-9]{8})$"
+                                placeholder="06 12 34 56 78"
+                                autocomplete="tel"
+                                title="Veuillez entrer un numéro de téléphone français valide (ex: 06 12 34 56 78)"
+                            >
+                            <span class="form-error" id="phoneError"></span>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend><span class="material-icons">badge</span>Identité</legend>
+
+                        <div class="form-group">
+                            <label for="birthDate"><span class="material-icons">calendar_today</span>Date de naissance <span class="required-asterisk">*</span></label>
+                            <input 
+                                type="date" 
+                                id="birthDate" 
+                                name="birthDate" 
+                                required
+                                autocomplete="bday"
+                            >
+                            <span class="form-help">Vous devez avoir au moins 18 ans</span>
+                            <span class="form-error" id="birthDateError"></span>
+                        </div>
+
+                        <fieldset class="radio-group">
+                            <legend><span class="material-icons">wc</span>Genre <span class="required-asterisk">*</span></legend>
+                            <div class="radio-container">
+                                <div class="radio-option">
+                                    <input 
+                                        type="radio" 
+                                        id="genderMale" 
+                                        name="gender" 
+                                        value="male"
+                                        required
+                                    >
+                                    <label for="genderMale">Homme</label>
+                                </div>
+
+                                <div class="radio-option">
+                                    <input 
+                                        type="radio" 
+                                        id="genderFemale" 
+                                        name="gender" 
+                                        value="female"
+                                        required
+                                    >
+                                    <label for="genderFemale">Femme</label>
+                                </div>
+                            </div>
+                            <span class="form-error" id="genderError"></span>
+                        </fieldset>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend><span class="material-icons">location_on</span>Localisation</legend>
+
+                        <div class="form-group">
+                            <label for="country"><span class="material-icons">public</span>Pays <span class="required-asterisk">*</span></label>
+                            <select 
+                                id="country" 
+                                name="country" 
+                                required
+                                autocomplete="country-name"
+                            >
+                                <option value="">-- Sélectionnez un pays --</option>
+                                <option value="maroc">Maroc</option>
+                                <option value="algerie">Algerie</option>
+                                <option value="tunisia">Tunisie</option>
+                                <option value="espagne">Espagne</option>
+                                <option value="palestine">Palestine</option>
+                                <option value="other">Autre</option>
+                            </select>
+                            <span class="form-error" id="countryError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="region"><span class="material-icons">place</span>Région/Province (optionnel)</label>
+                            <input 
+                                type="text" 
+                                id="region" 
+                                name="region" 
+                                list="regionList"
+                                placeholder="Ex: Casablanca"
+                                autocomplete="address-level1"
+                            >
+                            <datalist id="regionList">
+                                <option value="Casablanca-Settat">
+                                <option value="Fès-Meknès">
+                                <option value="Marrakech-Safi">
+                                <option value="Oriental">
+                                <option value="Souss-Massa">
+                                <option value="Tanger-Tétouan-Al Hoceïma">
+                                <option value="Rabat-Salé-Kénitra">
+                                <option value="Béni Mellal-Khénifra">
+                                <option value="Drâa-Tafilalet">
+                                <option value="Guelmim-Oued Noun">
+                                <option value="Laâyoune-Sakia El Hamra">
+                            </datalist>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend><span class="material-icons">security</span>Sécurité</legend>
+
+                        <div class="form-group">
+                            <label for="password"><span class="material-icons">lock</span>Mot de passe <span class="required-asterisk">*</span></label>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                required
+                                minlength="8"
+                                pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d@$!%*?&]{8,}$"
+                                placeholder="Minimum 8 caractères"
+                                autocomplete="new-password"
+                            >
+                            <span class="form-help">
+                                Au moins 8 caractères, 1 majuscule, 1 minuscule et 1 chiffre
+                            </span>
+                            <span class="form-error" id="passwordError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="passwordConfirm"><span class="material-icons">lock_open</span>Confirmer le mot de passe <span class="required-asterisk">*</span></label>
+                            <input 
+                                type="password" 
+                                id="passwordConfirm" 
+                                name="passwordConfirm" 
+                                required
+                                placeholder="Confirmez votre mot de passe"
+                                autocomplete="new-password"
+                            >
+                            <span class="form-error" id="passwordConfirmError"></span>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend><span class="material-icons">star</span>Centres d'intérêt</legend>
+                        <p class="fieldset-description">Sélectionnez au moins un domaine qui vous intéresse:</p>
+
+                        <div class="checkbox-group">
+                            <div class="checkbox-option">
+                                <input 
+                                    type="checkbox" 
+                                    id="interestWeb" 
+                                    name="interests" 
+                                    value="web-development"
+                                >
+                                <label for="interestWeb">Développement Web</label>
+                            </div>
+
+                            <div class="checkbox-option">
+                                <input 
+                                    type="checkbox" 
+                                    id="interestMobile" 
+                                    name="interests" 
+                                    value="mobile-development"
+                                >
+                                <label for="interestMobile">Développement Mobile</label>
+                            </div>
+
+                            <div class="checkbox-option">
+                                <input 
+                                    type="checkbox" 
+                                    id="interestData" 
+                                    name="interests" 
+                                    value="data-science"
+                                >
+                                <label for="interestData">Science des Données</label>
+                            </div>
+
+                            <div class="checkbox-option">
+                                <input 
+                                    type="checkbox" 
+                                    id="interestAI" 
+                                    name="interests" 
+                                    value="artificial-intelligence"
+                                >
+                                <label for="interestAI">Intelligence Artificielle</label>
+                            </div>
+
+                            <div class="checkbox-option">
+                                <input 
+                                    type="checkbox" 
+                                    id="interestSecurity" 
+                                    name="interests" 
+                                    value="cybersecurity"
+                                >
+                                <label for="interestSecurity">Cybersécurité</label>
+                            </div>
+
+                            <div class="checkbox-option">
+                                <input 
+                                    type="checkbox" 
+                                    id="interestCloud" 
+                                    name="interests" 
+                                    value="cloud-computing"
+                                >
+                                <label for="interestCloud">Cloud Computing</label>
+                            </div>
+                        </div>
+                        <span class="form-error" id="interestsError"></span>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend><span class="material-icons">verified_user</span>À propos de vous</legend>
+
+                        <div class="form-group">
+                            <label for="biography"><span class="material-icons">edit</span>Biographie <span class="required-asterisk">*</span></label>
+                            <textarea 
+                                id="biography" 
+                                name="biography" 
+                                required
+                                minlength="20"
+                                maxlength="500"
+                                rows="6"
+                                placeholder="Parlez-nous de vous en quelques lignes..."
+                            ></textarea>
+                            <span class="char-count">
+                                <span id="charCount">0</span>/500 caractères
+                            </span>
+                            <span class="form-error" id="biographyError"></span>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend><span class="material-icons">photo_camera</span>Photo de profil</legend>
+
+                        <div class="form-group">
+                            <label for="profilePhoto"><span class="material-icons">image</span>Photo (JPG, PNG, WebP - Max 5 MB) <span class="required-asterisk">*</span></label>
+                            <input 
+                                type="file" 
+                                id="profilePhoto" 
+                                name="profilePhoto" 
+                                required
+                                accept="image/jpeg,image/png,image/webp"
+                                aria-describedby="photoHelp"
+                            >
+                            <span class="form-help" id="photoHelp">Formats acceptés: JPG, PNG, WebP. Taille maximale: 5 MB</span>
+                            <span class="form-error" id="profilePhotoError"></span>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend><span class="material-icons">check_circle</span>Consentement</legend>
+
+                        <div class="checkbox-option large">
+                            <input 
+                                type="checkbox" 
+                                id="agreeTerms" 
+                                name="agreeTerms" 
+                                required
+                            >
+                            <label for="agreeTerms">
+                                J'accepte les conditions d'utilisation et la politique de confidentialité
+                                <span class="required-asterisk">*</span>
+                            </label>
+                        </div>
+                        <span class="form-error" id="agreeTermsError"></span>
+                    </fieldset>
+
+                    <div class="form-actions">
+                        <button type="submit" class="button button-primary">Créer mon compte</button>
+                        <button type="reset" class="button button-secondary">Réinitialiser</button>
+                    </div>
+
+                    <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Plateforme d'inscription. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="form-validation.js"></script>
+</body>
+</html>

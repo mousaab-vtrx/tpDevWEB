@@ -1,0 +1,58 @@
+{
+  "project": "Sehati Skincare Website",
+  "categories": {
+    "hero": [
+      "hero-desktop.jpg",
+      "hero-mobile.jpg",
+      "hero-tablet.jpg"
+    ],
+    "products": [
+      "antiage_1.jpg",
+      "antiage_2.jpg",
+      "antiage_3.jpg",
+      "eclat_1.jpg",
+      "eclat_2.jpg",
+      "eclat_3.jpg",
+      "hydratation_1.jpg",
+      "hydratation_2.jpg",
+      "hydratation_3.jpg",
+      "purification_1.jpg",
+      "purification_2.jpg",
+      "purification_3.jpg",
+      "sensibles_1.jpg",
+      "sensibles_2.jpg",
+      "sensibles_3.jpg"
+    ],
+    "team": [
+      "member-1.jpeg",
+      "member-2.jpg",
+      "member-3.jpg",
+      "member-4.jpg",
+      "member-5.jpg",
+      "member-6.jpg"
+    ],
+    "process": [
+      "process_1.jpg",
+      "process_10.jpg",
+      "process_2.jpg",
+      "process_3.jpg",
+      "process_4.jpg",
+      "process_5.jpg",
+      "process_6.jpg",
+      "process_7.jpg",
+      "process_8.jpg",
+      "process_9.jpg",
+      "quality-1.jpg",
+      "quality-2.jpg",
+      "quality-3.jpg",
+      "quality-4.jpg"
+    ],
+    "ingredients": [
+      "ginger.jpg",
+      "herbs-1.jpg",
+      "herbs-2.jpg",
+      "natural-elements.jpg",
+      "spices.jpg"
+    ]
+  }
+}
